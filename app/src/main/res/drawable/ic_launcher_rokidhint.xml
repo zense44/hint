@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher mark: deep graphite ground, monochrome green HUD speech bubble with a hint sparkle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0,0 L108,0 L108,108 L0,108 Z"
+        android:fillColor="#FF0D1017" />
+
+    <!-- HUD speech bubble -->
+    <path
+        android:pathData="M34,27 L74,27 A12,12 0 0 1 86,39 L86,61 A12,12 0 0 1 74,73 L52,73 L38,86 L41,73 L34,73 A12,12 0 0 1 22,61 L22,39 A12,12 0 0 1 34,27 Z"
+        android:fillColor="#FF00FF66" />
+
+    <!-- hint lines inside the bubble -->
+    <path
+        android:pathData="M35,41 L73,41 M35,50 L66,50 M35,59 L58,59"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF0D1017"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round" />
+
+    <!-- sparkle -->
+    <path
+        android:pathData="M83,17 C84.4,23.1 87.4,26.1 93.5,27.5 C87.4,28.9 84.4,31.9 83,38 C81.6,31.9 78.6,28.9 72.5,27.5 C78.6,26.1 81.6,23.1 83,17 Z"
+        android:fillColor="#FF60A5FA" />
+</vector>
