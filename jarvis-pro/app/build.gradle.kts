@@ -16,8 +16,8 @@ android {
         // CameraX 1.6.2 both declare minSdk <= 24, so the app-level floor is ours to pick.
         minSdk = 34
         targetSdk = 36
-        versionCode = 6
-        versionName = "6.0.0"
+        versionCode = 7
+        versionName = "6.0.1"
 
         vectorDrawables {
             useSupportLibrary = true

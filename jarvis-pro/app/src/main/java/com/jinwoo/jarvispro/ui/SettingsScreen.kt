@@ -338,7 +338,7 @@ fun SettingsScreen(
         JarvisCard {
             SettingSwitch(
                 title = "호출어 없이 2단 판별",
-                subtitle = "호출어 없이 들린 말도 가벼운 라우터(gemini-2.5-flash-lite, thinking 끔)로 내 질문인지 먼저 판별해요.",
+                subtitle = "호출어 없이 들린 말도 가벼운 라우터(gemini-3.5-flash-lite, thinking 끔)로 내 질문인지 먼저 판별해요.",
                 checked = snapshot.noWakeRouter,
                 onCheckedChange = { settings.setNoWakeRouter(it) },
             )
@@ -399,7 +399,7 @@ fun SettingsScreen(
 
         Spacer(Modifier.height(12.dp))
         Text(
-            "자비스 v6.0.0 · 블루투스 권한은 쓰지 않아요",
+            "자비스 v6.0.1 · 블루투스 권한은 쓰지 않아요",
             color = Color(p.textMuted),
             style = MaterialTheme.typography.bodySmall,
             fontWeight = FontWeight.Normal,

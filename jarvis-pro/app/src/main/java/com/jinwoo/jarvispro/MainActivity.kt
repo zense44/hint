@@ -72,7 +72,7 @@ import com.jinwoo.jarvispro.voice.JarvisVoiceService
 import com.jinwoo.jarvispro.voice.SessionState
 import com.jinwoo.jarvispro.voice.TtsStatus
 
-const val APP_VERSION_NAME = "6.0.0"
+const val APP_VERSION_NAME = "6.0.1"
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

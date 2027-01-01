@@ -46,6 +46,18 @@ class SettingsStore(context: Context) {
     private val _snapshot = MutableStateFlow(readSnapshot())
     val snapshot: StateFlow<SettingsSnapshot> = _snapshot
 
+    init {
+        migrateLegacyModelIfNeeded()
+    }
+
+    /** v6.0.1: 앱 시작 시 저장된 gemini-2.5-* 모델을 새 기본 모델로 자동 이전한다. */
+    private fun migrateLegacyModelIfNeeded() {
+        val stored = prefs.getString(KEY_MODEL, null)
+        val migrated = GeminiModels.migrateLegacy(stored) ?: return
+        prefs.edit { putString(KEY_MODEL, migrated) }
+        _snapshot.value = readSnapshot()
+    }
+
     fun refresh() {
         _snapshot.value = readSnapshot()
     }

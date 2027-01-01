@@ -164,7 +164,7 @@ class GeminiClient {
     }
 
     /**
-     * 호출어 없이 2단 판별: 짧은 라우터 모델(gemini-2.5-flash-lite, thinkingBudget 0, 8토큰)에게
+     * 호출어 없이 2단 판별: 짧은 라우터 모델(gemini-3.5-flash-lite, thinkingBudget 0, 8토큰)에게
      * "나에게 하는 질문/명령인가?"를 YES/NO로 묻는다. YES=true, NO=false, 판정 불가=null.
      */
     suspend fun classifyShouldRespond(apiKey: String?, utterance: String): Boolean? = withContext(Dispatchers.IO) {

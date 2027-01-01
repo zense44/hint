@@ -21,9 +21,12 @@ sealed interface ModelValidation {
  * 경로 인젝션이 가능했다. v6.0은 `[A-Za-z0-9._-]`만 허용하고 실패 시 저장/요청하지 않는다.
  */
 object GeminiModels {
-    const val DEFAULT_MODEL = "gemini-2.5-flash"
-    const val ROUTER_MODEL = "gemini-2.5-flash-lite"
-    const val FALLBACK_MODEL = "gemini-2.5-flash-lite"
+    const val DEFAULT_MODEL = "gemini-4-hydrogen"
+    const val ROUTER_MODEL = "gemini-3.5-flash-lite"
+    const val FALLBACK_MODEL = "gemini-3.5-flash-lite"
+
+    /** v6.0.1: 단종된 2.5 세대 저장값을 새 기본 모델로 자동 이전한다. */
+    const val LEGACY_MODEL_PREFIX = "gemini-2.5-"
 
     private const val BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models/"
 
@@ -31,9 +34,10 @@ object GeminiModels {
     val VALID_MODEL: Regex = Regex("^[A-Za-z0-9._-]{1,128}$")
 
     val CHOICES: List<ModelChoice> = listOf(
-        ModelChoice("gemini-2.5-flash", "Gemini 2.5 Flash", "기본 추천 · 빠르고 균형 잡힘"),
-        ModelChoice("gemini-2.5-flash-lite", "Gemini 2.5 Flash-Lite", "가장 빠름 · 짧은 질문에 적합"),
-        ModelChoice("gemini-2.5-pro", "Gemini 2.5 Pro", "고성능 · 어려운 질문·긴 추론"),
+        ModelChoice("gemini-4-hydrogen", "Gemini 4 Hydrogen", "기본 추천 · 최신 고성능"),
+        ModelChoice("gemini-3.8-flash", "Gemini 3.8 Flash", "빠르고 균형 잡힘"),
+        ModelChoice("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite", "가장 빠름 · 짧은 질문·라우터용"),
+        ModelChoice("gemini-helium", "Gemini Helium", "초경량 · 초저지연"),
     )
 
     fun isValid(model: String?): Boolean = model != null && VALID_MODEL.matches(model)
@@ -41,6 +45,17 @@ object GeminiModels {
     fun normalize(model: String?): String? = model?.trim()?.takeIf { isValid(it) }
 
     fun orDefault(model: String?): String = normalize(model) ?: DEFAULT_MODEL
+
+    /** 저장된 값이 더 이상 제공되지 않는 gemini-2.5-* 인지. */
+    fun isLegacyModel(model: String?): Boolean =
+        model?.trim()?.startsWith(LEGACY_MODEL_PREFIX) == true
+
+    /**
+     * v6.0.1 마이그레이션: 저장된 모델이 gemini-2.5-* 이면 새 기본 모델([DEFAULT_MODEL])로
+     * 바꿀 값을 돌려주고, 그 외에는 null(변경 없음)을 돌려준다.
+     */
+    fun migrateLegacy(model: String?): String? =
+        if (isLegacyModel(model)) DEFAULT_MODEL else null
 
     /** 직접 입력칸 검증: 비면 "기본 모델 사용", 형식이 틀리면 이유를 돌려준다. */
     fun validateInput(raw: String?): ModelValidation {
