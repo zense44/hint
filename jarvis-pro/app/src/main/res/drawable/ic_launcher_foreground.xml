@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 마이크 캡슐 -->
+    <path
+        android:fillColor="#F7B6CF"
+        android:pathData="M54,30c-5.5,0 -10,4.5 -10,10v10c0,5.5 4.5,10 10,10s10,-4.5 10,-10V40c0,-5.5 -4.5,-10 -10,-10z" />
+    <!-- 마이크 받침 아치 -->
+    <path
+        android:strokeColor="#F7B6CF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M36,48c0,10 8,18 18,18s18,-8 18,-18" />
+    <!-- 스탠드 -->
+    <path
+        android:strokeColor="#F7B6CF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M54,66v10" />
+    <!-- 소리 파동 -->
+    <path
+        android:strokeColor="#FFE3EF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M72,34c3,4 3,10 0,14M30,34c-3,4 -3,10 0,14" />
+</vector>

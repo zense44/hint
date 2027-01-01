@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">자비스</string>
+    <string name="voice_service_channel">자비스 상시 대기</string>
+    <string name="voice_service_title">자비스가 듣고 있어요</string>
+    <string name="voice_service_text">“자비스” 또는 “헤이 자비스”라고 불러 주세요</string>
+    <string name="voice_service_paused">잠시 멈춤 — 알림의 ‘계속 듣기’로 재개</string>
+</resources>

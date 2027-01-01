@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Gemini REST -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- 음성: STT/TTS 및 호출어 상시 대기 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- 안경/휴대폰 카메라 촬영 (선택 권한: 없으면 텍스트 전용으로 동작) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- 상시 대기 화면 유지 -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- 호출어 상시 대기 포그라운드 서비스(마이크) + Android 13+ 알림 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- v5.2에 있던 BLUETOOTH_CONNECT는 코드에서 Bluetooth API를 쓰지 않아 완전히 제거했다. -->
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <application
+        android:name=".JarvisApp"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/Theme.Jarvis">
+
+        <!-- 휴대폰 동반 앱: 설정·테스트·진단 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Jarvis">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 안경(Android XR Projected 디스플레이)용 자비스 HUD -->
+        <activity
+            android:name=".ProjectedMainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:requiredDisplayCategory="android.hardware.display.category.XR_PROJECTED"
+            android:theme="@style/Theme.Jarvis">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.XR_PROJECTED_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 호출어 상시 대기 (화면을 내려도 "자비스" 대기) -->
+        <service
+            android:name=".voice.JarvisVoiceService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+    </application>
+</manifest>
