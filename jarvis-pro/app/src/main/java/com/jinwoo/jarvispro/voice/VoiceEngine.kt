@@ -33,8 +33,9 @@ import kotlinx.coroutines.launch
  * 자비스 음성 대화 엔진 (싱글턴 [com.jinwoo.jarvispro.JarvisRuntime]이 소유).
  *
  * 흐름:
- *  - 호출어("자비스" / "헤이 자비스") 감지 → 녹음 응답 "네! 자비스 준비되었습니다!"(res/raw) 재생,
- *    실패 시 TTS "네, 자비스 준비되었습니다." 폴백 → 8초 듣기 창 → 질문 처리.
+ *  - 호출어("자비스" / "헤이 자비스") 감지 → 녹음 응답 "네! 자비스 준비되었습니다!"(res/raw/jarvis_ready.mp3)를
+ *    MediaPlayer로 먼저 재생하고, 실패하면 TTS "네, 자비스 준비되었습니다."로 폴백하며 HUD에도 같은 문구를 띄운다.
+ *    응답이 끝나면 뒤에 붙은 질문/명령을 처리하거나(있으면) 8초 듣기 창을 연다.
  *  - 호출어 없는 말은 설정이 켜져 있으면 라우터(flash-lite, thinkingBudget 0)로 2단 판별.
  *  - 대화 DND가 켜져 있으면 15초 조용해진 뒤에 답한다(보류 질문은 "밀린 알림 확인"으로 즉시 답변).
  *  - 카메라/수평계/절전/종료 같은 말은 [VoiceCommandRouter]가 [VisualCommandSink]로 넘긴다.
@@ -278,6 +279,9 @@ class VoiceEngine(
         }
         if (paused || owners.isEmpty()) return
         expireWakeWindowIfNeeded()
+        if (_state.value is SessionState.Listening && !forceQueryMode && wakeWindowUntil <= 0L) {
+            _state.value = SessionState.Standby
+        }
         scheduleRestart(if (kind == SttErrorKind.NO_MATCH || kind == SttErrorKind.SPEECH_TIMEOUT) 250 else 700)
     }
 
@@ -331,6 +335,7 @@ class VoiceEngine(
     /** 호출어 응답 재생이 끝난 뒤: 붙어 있던 질문/명령을 처리하거나 듣기 창을 연다. */
     private fun completeWakeAck(seq: Int) {
         if (seq != wakeAckSeq) return
+        wakeAckSeq++ // 같은 응답에 대한 늦은 콜백(중복 onDone 등)은 무시한다.
         speakWatchdog?.cancel()
         speakWatchdog = null
         val action = pendingWakeAction
